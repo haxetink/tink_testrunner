@@ -46,6 +46,15 @@ jobs:
           path: ${{ runner.os == 'Windows' && format('{0}\haxe', runner.temp) || '~/haxe' }}
           key: ${{ runner.os }}-haxe
 
+      # travix installs PHP 7.4 on macOS from the ezzatron/brew-php tap, which
+      # Homebrew now refuses as untrusted. With PHP 7.4 present, travix skips that.
+      - name: Install PHP (macOS)
+        if: runner.os == 'macOS' && matrix.target == 'php'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: mbstring, xml
+
       - name: Install Lix
         uses: lix-pm/setup-lix@master
 
