@@ -33,10 +33,16 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v6
 
+      # lix runs post-install steps as `cd <lib dir> && ...` in cmd.exe, which
+      # can't cd to another drive, so keep Haxe on the workspace drive.
+      - name: Put Haxe on the workspace drive
+        if: runner.os == 'Windows'
+        run: echo "HAXESHIM_ROOT=$env:RUNNER_TEMP\haxe" >> $env:GITHUB_ENV
+
       - name: Cache Haxe
         uses: actions/cache@v6
         with:
-          path: ${{ startsWith(runner.os, 'windows') && '%AppData%' || '~/haxe' }}
+          path: ${{ runner.os == 'Windows' && format('{0}\haxe', runner.temp) || '~/haxe' }}
           key: ${{ runner.os }}-haxe
 
       - name: Install Lix
