@@ -30,7 +30,7 @@ interface Formatter {
 	function extra(v:String):String;
 	function mute(v:String):String;
 	function normal(v:String):String;
-	function color(v:String, color:String):String;
+	function color(v:String, c:String):String;
 }
 
 class BasicFormatter implements Formatter {
